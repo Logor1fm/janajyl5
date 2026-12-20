@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>«Жаңа жылдық тарту» | 5 сынып | №65 мектеп</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        midnight: '#060B19',
+                        deepIndigo: '#0D152E',
+                        frost: 'rgba(255, 255, 255, 0.06)',
+                        frostBorder: 'rgba(255, 255, 255, 0.14)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: radial-gradient(circle at 20% 20%, #111f45 0%, #070d1f 55%, #040711 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism panels */
+        .glass {
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+        }
+
+        .glass-strong {
+            background: rgba(10, 18, 40, 0.85);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Glowing accents */
+        .glow-cyan { box-shadow: 0 0 24px rgba(34, 211, 238, 0.3); }
+        .glow-gold { box-shadow: 0 0 24px rgba(251, 191, 36, 0.3); }
+        .glow-emerald { box-shadow: 0 0 24px rgba(16, 185, 129, 0.3); }
+        .glow-rose { box-shadow: 0 0 24px rgba(244, 63, 94, 0.3); }
+
+        /* Falling Snow Canvas */
+        #snow-canvas, #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        #confetti-canvas {
+            z-index: 60;
+        }
+
+        /* Gift Box Animations */
+        .gift-box {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        .gift-box:hover:not(.opened) {
+            transform: translateY(-6px) scale(1.04);
+        }
+        .gift-box.opened {
+            opacity: 0.7;
+            transform: scale(0.96);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #070d1f; }
+        ::-webkit-scrollbar-thumb { background: #1e3a5f; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #22d3ee; }
+
+        /* Tab transitions */
+        .tab-section {
+            animation: fadeSlideIn 0.4s ease forwards;
+        }
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Pulse animation for tree ornaments */
+        @keyframes twinkle {
+            0%, 100% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.18); filter: brightness(1.35); }
+        }
+        .ornament {
+            animation: twinkle 2.4s infinite ease-in-out;
+        }
+
+        /* Floating slot number */
+        .slot-spin {
+            animation: pulseGlow 0.2s infinite alternate;
+        }
+        @keyframes pulseGlow {
+            from { transform: scale(0.98); color: #38bdf8; }
+            to { transform: scale(1.04); color: #fbbf24; }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- Falling Snowflakes & Confetti Canvases -->
+    <canvas id="snow-canvas"></canvas>
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Main App Wrapper -->
+    <div class="relative z-10 flex flex-col min-h-screen">
+
+        <!-- TOP NAVIGATION BAR -->
+        <header class="sticky top-0 z-40 glass-strong border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <!-- Brand / School Info -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('home')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center shadow-lg glow-cyan text-white font-display font-black text-lg">
+                        5А
+                    </div>
+                    <div class="leading-tight">
+                        <div class="font-display font-bold text-sm sm:text-base text-white tracking-wide">«Жаңа жылдық тарту»</div>
+                        <div class="text-[11px] sm:text-xs text-cyan-300/90 font-medium">№65 мектеп, Шымкент • 21.12.2026 ж.</div>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <nav class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto max-w-full py-1" id="main-nav">
+                    <button onclick="switchTab('home')" data-tab="home" class="nav-btn active px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+                        <i class="fa-solid fa-house"></i> <span>Басты бет</span>
+                    </button>
+                    <button onclick="switchTab('games')" data-tab="games" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+                        <i class="fa-solid fa-gifts"></i> <span>Ойындар</span>
+                    </button>
+                    <button onclick="switchTab('safety')" data-tab="safety" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+                        <i class="fa-solid fa-shield-halved text-amber-400"></i> <span>Қауіпсіздік №16</span>
+                    </button>
+                    <button onclick="switchTab('reflection')" data-tab="reflection" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+                        <i class="fa-solid fa-star text-yellow-400"></i> <span>Қорытынды</span>
+                    </button>
+                </nav>
+
+                <!-- Global Tools Quick Triggers -->
+                <div class="flex items-center gap-2">
+                    <button onclick="openToolModal('randomizer')" class="px-3 py-2 rounded-xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 hover:from-amber-500/30 hover:to-orange-500/30 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Кездейсоқ оқушы">
+                        <i class="fa-solid fa-dice"></i> <span class="hidden md:inline">Оқушы таңдау</span>
+                    </button>
+                    <button onclick="openToolModal('timer')" class="px-3 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-300 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Таймер">
+                        <i class="fa-solid fa-stopwatch"></i> <span id="mini-timer-display" class="font-mono">10:00</span>
+                    </button>
+                    <button onclick="toggleSound()" id="sound-toggle-btn" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-emerald-300 transition" title="Дыбысты қосу/өшіру">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8">
+
+            <!-- ========================================= -->
+            <!-- SECTION 1: БАСТЫ БЕТ (HOME / HERO SLIDE) -->
+            <!-- ========================================= -->
+            <section id="tab-home" class="tab-section space-y-8">
+                <div class="glass rounded-3xl p-6 sm:p-12 relative overflow-hidden border border-cyan-400/20">
+                    <!-- Decorative Glow Blobs -->
+                    <div class="absolute -top-24 -right-24 w-80 h-80 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <div class="relative z-10 text-center max-w-4xl mx-auto space-y-5">
+                        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm font-semibold text-cyan-200">
+                            <span><i class="fa-solid fa-school mr-1 text-cyan-400"></i>№65 мектеп, Шымкент</span>
+                            <span class="opacity-40">•</span>
+                            <span><i class="fa-solid fa-users mr-1 text-emerald-400"></i>5 сынып </span>
+                            <span class="opacity-40">•</span>
+                            <span><i class="fa-regular fa-calendar mr-1 text-amber-400"></i>21.12.2026 ж.</span>
+                        </div>
+
+                        <h1 class="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-tight">
+                            <span class="bg-gradient-to-r from-cyan-300 via-white to-amber-300 bg-clip-text text-transparent">
+                                «Жаңа жылдық тарту»
+                            </span>
+                        </h1>
+
+                        <p class="text-slate-300 text-base sm:text-xl font-medium">
+                            Сынып сағаты және <span class="text-amber-300 font-bold">Қауіпсіздік сабағы №16: «Қауіпті сынақтар (Челлендждер)»</span>
+                        </p>
+
+                        <div class="flex flex-wrap items-center justify-center gap-3 pt-2 text-sm text-slate-200">
+                            <div class="px-4 py-2 rounded-2xl bg-slate-900/60 border border-white/10 flex items-center gap-2">
+                                <i class="fa-solid fa-chalkboard-user text-cyan-400"></i>
+                                <span>Шын жүректен: <strong class="text-white">Сынып жетекші</strong></span>
+                            </div>
+                            <div class="px-4 py-2 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center gap-2 text-amber-200">
+                                <i class="fa-solid fa-shield-halved text-amber-400"></i>
+                                <span>Қауіпсіздік модулі: <strong>10 минут</strong></span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
+                            <button onclick="switchTab('games'); playSound('success');" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-display font-extrabold text-base sm:text-lg shadow-xl glow-cyan transition transform hover:scale-105 flex items-center gap-3">
+                                <i class="fa-solid fa-play"></i> Сабақты бастау
+                            </button>
+                            <button onclick="switchTab('safety'); playSound('click');" class="px-6 py-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-amber-400/40 text-amber-200 font-bold text-base transition flex items-center gap-2">
+                                <i class="fa-solid fa-shield-halved"></i> Қауіпсіздік сабағына өту
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lesson Roadmap (45 мин) -->
+                <div class="space-y-4">
+                    <h2 class="font-display font-bold text-xl sm:text-2xl text-white flex items-center gap-2">
+                        <i class="fa-solid fa-route text-cyan-400"></i> Сабақ жоспары (45 минут)
+                    </h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="glass rounded-2xl p-5 border-t-4 border-cyan-400 hover:bg-white/10 transition cursor-pointer" onclick="switchTab('home')">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 text-xs font-bold">1-кезең</span>
+                                <span class="text-xs font-mono text-slate-300">5 мин</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-white mb-1">Ұйымдастыру</h3>
+                            <p class="text-sm text-slate-300">Сәлемдесу, жаңа жылдық көңіл күй сыйлау, сабақ мақсатымен танысу.</p>
+                        </div>
+
+                        <div class="glass rounded-2xl p-5 border-t-4 border-emerald-400 hover:bg-white/10 transition cursor-pointer" onclick="switchTab('games')">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold">2-кезең</span>
+                                <span class="text-xs font-mono text-slate-300">25 мин</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-white mb-1">Жаңа жылдық тарту</h3>
+                            <p class="text-sm text-slate-300">«Жасырын сыйлықтар», «Сөз тап» және «Тілек ағашы» интерактивті ойындары.</p>
+                        </div>
+
+                        <div class="glass rounded-2xl p-5 border-t-4 border-amber-400 hover:bg-white/10 transition cursor-pointer" onclick="switchTab('safety')">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold">3-кезең</span>
+                                <span class="text-xs font-mono text-slate-300">10 мин</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-white mb-1">Қауіпсіздік сабағы №16</h3>
+                            <p class="text-sm text-slate-300">«Қауіпті сынақтар (Челлендждер)» — ережелер мен өмірлік ситуациялық ойындар.</p>
+                        </div>
+
+                        <div class="glass rounded-2xl p-5 border-t-4 border-rose-400 hover:bg-white/10 transition cursor-pointer" onclick="switchTab('reflection')">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-bold">4-кезең</span>
+                                <span class="text-xs font-mono text-slate-300">5 мин</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-white mb-1">Қорытынды & Рефлексия</h3>
+                            <p class="text-sm text-slate-300">Кері байланыс, көңіл күй шкаласы және мерекелік отшашу!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- SECTION 2: ЖАҢА ЖЫЛДЫҚ ОЙЫНДАР (GAMES HUB)-->
+            <!-- ========================================= -->
+            <section id="tab-games" class="tab-section hidden space-y-6">
+                <!-- Game Sub-Navigation -->
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white">🎁 Жаңа жылдық ойындар</h2>
+                        <p class="text-slate-300 text-sm">Сыныппен бірге ойнап, ұпай мен жақсы көңіл күй жинайық!</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="switchSubGame('gifts')" id="subbtn-gifts" class="subgame-btn active px-4 py-2 rounded-xl text-sm font-bold transition">
+                            1. Жасырын сыйлықтар
+                        </button>
+                        <button onclick="switchSubGame('scramble')" id="subbtn-scramble" class="subgame-btn px-4 py-2 rounded-xl text-sm font-bold transition">
+                            2. Сөз тап
+                        </button>
+                        <button onclick="switchSubGame('tree')" id="subbtn-tree" class="subgame-btn px-4 py-2 rounded-xl text-sm font-bold transition">
+                            3. Тілек ағашы
+                        </button>
+                    </div>
+                </div>
+
+                <!-- GAME 1: ЖАСЫРЫН СЫЙЛЫҚТАР (12 Gift Boxes) -->
+                <div id="subgame-gifts" class="subgame-panel space-y-4">
+                    <div class="glass rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                        <div class="text-sm text-slate-200">
+                            <i class="fa-solid fa-circle-info text-cyan-400 mr-1"></i> Кез келген сыйлық қорапшасын таңдап, ішіндегі сұраққа жауап бер немесе тапсырманы орында!
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="openToolModal('randomizer')" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs font-bold flex items-center gap-1.5">
+                                <i class="fa-solid fa-dice"></i> Кездейсоқ оқушы
+                            </button>
+                            <button onclick="resetGifts()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-bold">
+                                <i class="fa-solid fa-rotate-right mr-1"></i> Қайта бастау
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="gifts-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                        <!-- Generated via JS -->
+                    </div>
+                </div>
+
+                <!-- GAME 2: СӨЗ ТАП (Winter Word Scramble) -->
+                <div id="subgame-scramble" class="subgame-panel hidden">
+                    <div class="glass rounded-3xl p-6 sm:p-10 max-w-3xl mx-auto text-center space-y-6">
+                        <div class="flex justify-between items-center text-sm font-semibold">
+                            <span class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300" id="scramble-progress">Сөз 1 / 8</span>
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300">Ұпай: <span id="scramble-score">0</span></span>
+                        </div>
+
+                        <p class="text-slate-300 text-sm sm:text-base" id="scramble-hint">Кеңес: ...</p>
+
+                        <!-- Scrambled letters -->
+                        <div id="scramble-letters" class="flex flex-wrap justify-center gap-2 sm:gap-3 py-2">
+                            <!-- Filled by JS -->
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto">
+                            <input type="text" id="scramble-input" placeholder="Жауабын жаз..." class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-white/20 text-white text-center font-bold text-lg uppercase focus:outline-none focus:border-cyan-400">
+                            <button onclick="checkScramble()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold shadow-lg whitespace-nowrap">
+                                Тексеру
+                            </button>
+                        </div>
+
+                        <div id="scramble-feedback" class="text-sm font-bold min-h-[24px]"></div>
+
+                        <div class="flex flex-wrap justify-center gap-3 pt-2 border-t border-white/10">
+                            <button onclick="revealScrambleLetter()" class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-amber-200 text-xs font-bold">
+                                <i class="fa-solid fa-lightbulb mr-1"></i> 1 әріп ашу
+                            </button>
+                            <button onclick="nextScramble()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold">
+                                Келесі сөз <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GAME 3: ЖАҢА ЖЫЛДЫҚ ТІЛЕК АҒАШЫ (Wish Tree) -->
+                <div id="subgame-tree" class="subgame-panel hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        <!-- Form -->
+                        <div class="lg:col-span-5 glass rounded-3xl p-6 space-y-4">
+                            <h3 class="font-display font-bold text-xl text-amber-300 flex items-center gap-2">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Шыршаға тілек ілу
+                            </h3>
+                            <p class="text-sm text-slate-300">Жаңа 2027 жылға сыныптастарыңа немесе өзіңе арнаған ізгі тілегіңді жаз!</p>
+
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="text-xs text-slate-300 font-semibold block mb-1">Атың (немесе сынып нөмірің)</label>
+                                    <input type="text" id="wish-name" placeholder="Мысалы: Айару" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/70 border border-white/15 text-white focus:outline-none focus:border-cyan-400">
+                                </div>
+                                <div>
+                                    <label class="text-xs text-slate-300 font-semibold block mb-1">Тілегің</label>
+                                    <textarea id="wish-text" rows="3" placeholder="Жаңа жылда бәрімізге зор денсаулық пен бестік баға тілеймін!" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/70 border border-white/15 text-white focus:outline-none focus:border-cyan-400"></textarea>
+                                </div>
+                                <button onclick="addWish()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-600 hover:from-emerald-400 hover:to-cyan-500 text-white font-bold shadow-lg transition">
+                                    <i class="fa-solid fa-tree mr-1"></i> Шыршаға ілу
+                                </button>
+                            </div>
+
+                            <!-- Recent wishes list -->
+                            <div class="pt-4 border-t border-white/10">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-bold text-slate-300">Ілінген тілектер (<span id="wish-count">0</span>)</span>
+                                    <button onclick="clearWishes()" class="text-[11px] text-rose-300 hover:underline">Тазалау</button>
+                                </div>
+                                <div id="wish-list" class="max-h-48 overflow-y-auto space-y-2 pr-1">
+                                    <!-- Filled by JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive SVG Tree -->
+                        <div class="lg:col-span-7 glass rounded-3xl p-6 flex flex-col items-center justify-center relative min-h-[420px]">
+                            <div id="wish-tree-container" class="relative w-full max-w-md mx-auto">
+                                <svg viewBox="0 0 400 440" class="w-full h-auto drop-shadow-2xl">
+                                    <!-- Trunk -->
+                                    <rect x="175" y="370" width="50" height="55" rx="8" fill="#5c3a21"/>
+                                    <!-- Tree Layers -->
+                                    <polygon points="200,30 115,145 285,145" fill="#0f766e" stroke="#14b8a6" stroke-width="2"/>
+                                    <polygon points="200,105 85,250 315,250" fill="#047857" stroke="#10b981" stroke-width="2"/>
+                                    <polygon points="200,195 55,375 345,375" fill="#065f46" stroke="#34d399" stroke-width="2"/>
+                                    <!-- Star on top -->
+                                    <g transform="translate(200,28)">
+                                        <polygon points="0,-22 6,-7 22,-7 9,3 14,19 0,9 -14,19 -9,3 -22,-7 -6,-7" fill="#fbbf24" stroke="#fef08a" stroke-width="1.5"/>
+                                    </g>
+                                    <!-- Dynamic Ornaments Group -->
+                                    <g id="tree-ornaments"></g>
+                                </svg>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-2">Шыршадағы ойыншықты басып, тілекті оқуға болады ✨</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- SECTION 3: ҚАУІПСІЗДІК САБАҒЫ №16 (10 мин)-->
+            <!-- ========================================= -->
+            <section id="tab-safety" class="tab-section hidden space-y-6">
+                <!-- Dedicated 10:00 Safety Lesson Banner -->
+                <div class="glass rounded-3xl p-5 sm:p-6 border border-amber-400/35 bg-gradient-to-r from-amber-500/10 via-slate-900/60 to-rose-500/10 flex flex-wrap items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-extrabold">
+                            <i class="fa-solid fa-shield-halved"></i> ҚАУІПСІЗДІК САБАҒЫ (10 МИНУТ) • №16 САБАҚ
+                        </div>
+                        <h2 class="font-display font-black text-2xl sm:text-3xl text-white">«Қауіпті сынақтар (Челлендждер)»</h2>
+                        <p class="text-sm text-slate-300">5-сыныптар • Интернеттегі және өмірдегі қауіпті сынақтардан қалай сақтану керек?</p>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-950/70 px-5 py-3 rounded-2xl border border-amber-400/30">
+                        <div class="text-center">
+                            <div class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">Сабақ таймері</div>
+                            <div id="safety-timer-display" class="font-mono font-black text-2xl text-white">10:00</div>
+                        </div>
+                        <button onclick="startSafety10Min()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">
+                            Бастау
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sub-tabs inside Safety Lesson -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="switchSafetySub('theory')" id="sbtn-theory" class="safety-btn active px-4 py-2 rounded-xl text-sm font-bold transition">
+                        <i class="fa-solid fa-book-open mr-1"></i> Теория & Ереже
+                    </button>
+                    <button onclick="switchSafetySub('sort')" id="sbtn-sort" class="safety-btn px-4 py-2 rounded-xl text-sm font-bold transition">
+                        <i class="fa-solid fa-scale-balanced mr-1"></i> Ойын: Қауіпсіз бе, Қауіпті ме?
+                    </button>
+                    <button onclick="switchSafetySub('shield')" id="sbtn-shield" class="safety-btn px-4 py-2 rounded-xl text-sm font-bold transition">
+                        <i class="fa-solid fa-user-shield mr-1"></i> Ойын: Қауіпсіздік қалқаны
+                    </button>
+                </div>
+
+                <!-- 3.1 Theory Cards -->
+                <div id="safety-theory" class="safety-panel grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="glass rounded-2xl p-6 space-y-3 border-t-4 border-cyan-400">
+                        <div class="w-12 h-12 rounded-2xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-white">Челлендж деген не?</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            <strong class="text-cyan-200">Челлендж</strong> — бұл интернетте немесе достар арасында «істеп көр» деп берілетін сынақ. Олардың <span class="text-emerald-300 font-semibold">пайдалы</span> (кітап оқу, спорт, жақсы іс) және <span class="text-rose-300 font-semibold">қауіпті</span> (өмірге, денсаулыққа зиян) түрлері болады.
+                        </p>
+                    </div>
+
+                    <div class="glass rounded-2xl p-6 space-y-3 border-t-4 border-rose-400">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-500/20 text-rose-300 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-white">«Әлсіз» деген сөзге ерме!</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Кейде достар не блогерлер: <em>«Қорықтың ба? Әлсізсің бе?»</em> деп итермелеуі мүмкін. Есіңде болсын: <strong class="text-white">нағыз батылдық — қауіпті нәрсеге «ЖОҚ» деп айта білу!</strong>
+                        </p>
+                    </div>
+
+                    <div class="glass rounded-2xl p-6 space-y-3 border-t-4 border-emerald-400">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-shield-heart"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-white">Алтын ереже</h3>
+                        <ul class="text-sm text-slate-200 space-y-2">
+                            <li class="flex items-start gap-2"><span class="px-2 py-0.5 rounded bg-rose-500/30 text-rose-200 font-bold text-xs">1</span> <span><strong>ТОҚТА!</strong> Бірден келіспе.</span></li>
+                            <li class="flex items-start gap-2"><span class="px-2 py-0.5 rounded bg-amber-500/30 text-amber-200 font-bold text-xs">2</span> <span><strong>ОЙЛАН!</strong> Маған зияны тимей ме?</span></li>
+                            <li class="flex items-start gap-2"><span class="px-2 py-0.5 rounded bg-emerald-500/30 text-emerald-200 font-bold text-xs">3</span> <span><strong>ЕРЕсектерге АЙТ!</strong> Ата-анаңа немесе мұғалімге хабарла.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 3.2 Game 4: Қауіпсіз бе, Қауіпті ме? -->
+                <div id="safety-sort" class="safety-panel hidden">
+                    <div class="glass rounded-3xl p-6 sm:p-8 max-w-3xl mx-auto text-center space-y-6">
+                        <div class="flex justify-between items-center text-sm font-semibold">
+                            <span class="px-3 py-1 rounded-full bg-white/10 text-slate-200" id="sort-progress">Жағдаят 1 / 8</span>
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300">Сынып ұпайы: <span id="sort-score">0</span></span>
+                        </div>
+
+                        <div class="p-6 sm:p-8 rounded-2xl bg-slate-900/70 border border-white/15 min-h-[140px] flex flex-col items-center justify-center">
+                            <div class="text-4xl mb-3" id="sort-icon">🤔</div>
+                            <h3 class="font-display font-bold text-lg sm:text-2xl text-white" id="sort-text">...</h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="sort-buttons">
+                            <button onclick="answerSort(true)" class="py-4 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500/35 border-2 border-emerald-400/50 text-emerald-200 font-display font-extrabold text-lg transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-circle-check"></i> ҚАУІПСІЗ
+                            </button>
+                            <button onclick="answerSort(false)" class="py-4 rounded-2xl bg-rose-500/20 hover:bg-rose-500/35 border-2 border-rose-400/50 text-rose-200 font-display font-extrabold text-lg transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-circle-xmark"></i> ҚАУІПТІ
+                            </button>
+                        </div>
+
+                        <div id="sort-feedback" class="hidden rounded-2xl p-4 text-left text-sm space-y-2"></div>
+
+                        <button onclick="nextSort()" id="sort-next-btn" class="hidden px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm">
+                            Келесі жағдаят <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3.3 Game 5: Қауіпсіздік қалқаны (Scenario Choice) -->
+                <div id="safety-shield" class="safety-panel hidden space-y-4">
+                    <div class="glass rounded-3xl p-6 sm:p-8 max-w-3xl mx-auto space-y-6">
+                        <div class="flex justify-between items-center">
+                            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold" id="shield-progress">Ситуация 1 / 3</span>
+                            <button onclick="nextShield()" class="text-xs text-cyan-300 hover:underline font-bold">Келесі ситуация →</button>
+                        </div>
+
+                        <div class="space-y-2">
+                            <h3 class="font-display font-bold text-xl sm:text-2xl text-white" id="shield-title">...</h3>
+                            <p class="text-slate-300 text-sm sm:text-base" id="shield-desc">...</p>
+                        </div>
+
+                        <div class="space-y-3" id="shield-options">
+                            <!-- Filled by JS -->
+                        </div>
+
+                        <div id="shield-feedback" class="hidden p-4 rounded-2xl text-sm font-medium"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- SECTION 4: ҚОРЫТЫНДЫ & РЕФЛЕКСИЯ          -->
+            <!-- ========================================= -->
+            <section id="tab-reflection" class="tab-section hidden space-y-6">
+                <div class="glass rounded-3xl p-6 sm:p-10 text-center space-y-5 border border-yellow-400/25">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold">
+                        <i class="fa-solid fa-award"></i> Сабақтың басты түйіні
+                    </div>
+                    <h2 class="font-display font-black text-2xl sm:text-4xl text-white max-w-3xl mx-auto leading-snug">
+                        «Нағыз батылдық — қауіпті сынаққа келісу емес, <span class="text-amber-300">«ЖОҚ»</span> деп айта білу!»
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base">Келе жатқан Жаңа 2027 жылың құтты, қауіпсіз әрі қуанышты болсын, 5 «А» сынып! 🎄</p>
+                </div>
+
+                <!-- Mood Poll for 32 Students -->
+                <div class="glass rounded-3xl p-6 sm:p-8 space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-white">Сабақтан алған әсерің қандай?</h3>
+                            <p class="text-xs text-slate-400">Әр оқушы өзіне сәйкес түймені бассын (барлығы: <span id="poll-total" class="text-cyan-300 font-bold">0</span> / 32)</p>
+                        </div>
+                        <button onclick="resetPoll()" class="text-xs text-slate-400 hover:text-white underline">Дауысты тазалау</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <button onclick="votePoll('great')" class="glass hover:bg-emerald-500/20 border border-emerald-400/30 rounded-2xl p-5 text-center transition transform hover:scale-[1.02]">
+                            <div class="text-4xl mb-2">🤩</div>
+                            <div class="font-bold text-emerald-300 text-lg">Керемет!</div>
+                            <div class="text-2xl font-mono font-black text-white mt-1" id="count-great">0</div>
+                        </button>
+                        <button onclick="votePoll('good')" class="glass hover:bg-cyan-500/20 border border-cyan-400/30 rounded-2xl p-5 text-center transition transform hover:scale-[1.02]">
+                            <div class="text-4xl mb-2">😊</div>
+                            <div class="font-bold text-cyan-300 text-lg">Жақсы</div>
+                            <div class="text-2xl font-mono font-black text-white mt-1" id="count-good">0</div>
+                        </button>
+                        <button onclick="votePoll('think')" class="glass hover:bg-amber-500/20 border border-amber-400/30 rounded-2xl p-5 text-center transition transform hover:scale-[1.02]">
+                            <div class="text-4xl mb-2">🤔</div>
+                            <div class="font-bold text-amber-300 text-lg">Ойланарлық</div>
+                            <div class="text-2xl font-mono font-black text-white mt-1" id="count-think">0</div>
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Bar Chart -->
+                    <div class="space-y-3 pt-2">
+                        <div class="flex items-center gap-3 text-xs">
+                            <span class="w-24 text-emerald-300 font-bold">Керемет!</span>
+                            <div class="flex-1 h-4 rounded-full bg-slate-900 overflow-hidden">
+                                <div id="bar-great" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                            <span class="w-10 text-right font-mono" id="pct-great">0%</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs">
+                            <span class="w-24 text-cyan-300 font-bold">Жақсы</span>
+                            <div class="flex-1 h-4 rounded-full bg-slate-900 overflow-hidden">
+                                <div id="bar-good" class="h-full bg-gradient-to-r from-cyan-500 to-blue-400 transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                            <span class="w-10 text-right font-mono" id="pct-good">0%</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs">
+                            <span class="w-24 text-amber-300 font-bold">Ойланарлық</span>
+                            <div class="flex-1 h-4 rounded-full bg-slate-900 overflow-hidden">
+                                <div id="bar-think" class="h-full bg-gradient-to-r from-amber-500 to-orange-400 transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                            <span class="w-10 text-right font-mono" id="pct-think">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fireworks Finale -->
+                <div class="text-center py-4">
+                    <button onclick="launchFireworks()" class="px-10 py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-rose-500 to-purple-600 hover:brightness-110 text-white font-display font-black text-lg sm:text-xl shadow-2xl glow-gold transition transform hover:scale-105">
+                        <i class="fa-solid fa-sparkles mr-2"></i> Мерекелік отшашу! 🎉
+                    </button>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="border-t border-white/10 py-4 text-center text-xs text-slate-400">
+            №65 мектеп, Шымкент • 5 «А» сынып • Сынып жетекші: Ералы Ерболұлы • 28.12.2026 ж.
+        </footer>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- MODALS: GIFT CONTENT, TIMER, RANDOMIZER   -->
+    <!-- ========================================= -->
+
+    <!-- Gift Reveal Modal -->
+    <div id="gift-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="glass-strong rounded-3xl max-w-md w-full p-6 sm:p-8 text-center space-y-5 border border-amber-400/40 relative">
+            <button onclick="closeGiftModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="gift-modal-badge" class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-extrabold uppercase tracking-wider">Сыйлық</div>
+            <div class="text-5xl" id="gift-modal-icon">🎁</div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-white" id="gift-modal-title">...</h3>
+            <p class="text-slate-200 text-sm sm:text-base leading-relaxed" id="gift-modal-desc">...</p>
+            <button onclick="closeGiftModal()" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold">
+                Жабу
+            </button>
+        </div>
+    </div>
+
+    <!-- Global Timer Modal -->
+    <div id="timer-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="glass-strong rounded-3xl max-w-sm w-full p-6 text-center space-y-5 border border-cyan-400/40 relative">
+            <button onclick="closeToolModal('timer')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="font-display font-bold text-xl text-cyan-300"><i class="fa-solid fa-stopwatch mr-1"></i> Сабақ таймері</h3>
+            <div id="modal-timer-display" class="font-mono font-black text-6xl text-white py-2">10:00</div>
+            <div class="flex justify-center gap-2">
+                <button onclick="setTimerPreset(600)" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-cyan-500/30 text-xs font-bold">10 мин</button>
+                <button onclick="setTimerPreset(300)" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-cyan-500/30 text-xs font-bold">5 мин</button>
+                <button onclick="setTimerPreset(180)" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-cyan-500/30 text-xs font-bold">3 мин</button>
+                <button onclick="setTimerPreset(60)" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-cyan-500/30 text-xs font-bold">1 мин</button>
+            </div>
+            <div class="flex justify-center gap-3">
+                <button onclick="toggleTimer()" id="timer-start-btn" class="flex-1 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold">Бастау</button>
+                <button onclick="resetTimer()" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold">Қалпына келтіру</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Randomizer Modal (1-32) -->
+    <div id="randomizer-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="glass-strong rounded-3xl max-w-md w-full p-6 text-center space-y-5 border border-amber-400/40 relative">
+            <button onclick="closeToolModal('randomizer')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="font-display font-bold text-xl text-amber-300"><i class="fa-solid fa-dice mr-1"></i> Кездейсоқ оқушы (1–32)</h3>
+            <div class="py-6 rounded-2xl bg-slate-950/70 border border-white/10">
+                <div id="random-result" class="font-display font-black text-5xl sm:text-6xl text-white">?</div>
+                <div id="random-subtitle" class="text-xs text-slate-400 mt-2">Батырманы басып таңдаңыз</div>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-300 px-1">
+                <span>Қалған оқушылар: <strong id="remaining-count" class="text-emerald-300">32</strong></span>
+                <button onclick="resetRandomizer()" class="text-cyan-300 hover:underline font-bold">Тізімді жаңарту</button>
+            </div>
+            <button onclick="pickRandomStudent()" id="pick-student-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-display font-extrabold text-base shadow-lg">
+                Оқушыны таңдау!
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================
+           1. AUDIO ENGINE (Web Audio API)
+           ========================================= */
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(760, now + 0.06);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                    osc.start(now); osc.stop(now + 0.08);
+                } else if (type === 'success') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.08);
+                    osc.frequency.setValueAtTime(783.99, now + 0.16);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+                    osc.start(now); osc.stop(now + 0.38);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(150, now + 0.25);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.start(now); osc.stop(now + 0.28);
+                } else if (type === 'tick') {
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(880, now);
+                    gain.gain.setValueAtTime(0.03, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+                    osc.start(now); osc.stop(now + 0.04);
+                } else if (type === 'alarm') {
+                    [660, 880, 660, 880].forEach((freq, i) => {
+                        const o = audioCtx.createOscillator();
+                        const g = audioCtx.createGain();
+                        o.connect(g); g.connect(audioCtx.destination);
+                        o.frequency.value = freq;
+                        g.gain.setValueAtTime(0.12, now + i * 0.18);
+                        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.18 + 0.16);
+                        o.start(now + i * 0.18); o.stop(now + i * 0.18 + 0.16);
+                    });
+                } else if (type === 'fanfare') {
+                    [523, 659, 783, 1046].forEach((freq, i) => {
+                        const o = audioCtx.createOscillator();
+                        const g = audioCtx.createGain();
+                        o.type = 'triangle';
+                        o.connect(g); g.connect(audioCtx.destination);
+                        o.frequency.value = freq;
+                        g.gain.setValueAtTime(0.15, now + i * 0.12);
+                        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.45);
+                        o.start(now + i * 0.12); o.stop(now + i * 0.12 + 0.45);
+                    });
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('sound-toggle-btn');
+            btn.innerHTML = soundEnabled ? '<i class="fa-solid fa-volume-high"></i>' : '<i class="fa-solid fa-volume-xmark text-slate-400"></i>';
+            if (soundEnabled) playSound('click');
+        }
+
+        /* =========================================
+           2. NAVIGATION TABS
+           ========================================= */
+        function switchTab(tabId) {
+            playSound('click');
+            document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.classList.add('bg-cyan-500/25', 'text-cyan-200', 'border', 'border-cyan-400/40');
+                    btn.classList.remove('text-slate-300', 'hover:bg-white/10');
+                } else {
+                    btn.classList.remove('bg-cyan-500/25', 'text-cyan-200', 'border', 'border-cyan-400/40');
+                    btn.classList.add('text-slate-300', 'hover:bg-white/10');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchSubGame(name) {
+            playSound('click');
+            document.querySelectorAll('.subgame-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('subgame-' + name).classList.remove('hidden');
+            document.querySelectorAll('.subgame-btn').forEach(b => {
+                if (b.id === 'subbtn-' + name) {
+                    b.classList.add('bg-cyan-500', 'text-slate-950');
+                    b.classList.remove('bg-white/10', 'text-slate-200');
+                } else {
+                    b.classList.remove('bg-cyan-500', 'text-slate-950');
+                    b.classList.add('bg-white/10', 'text-slate-200');
+                }
+            });
+        }
+
+        function switchSafetySub(name) {
+            playSound('click');
+            document.querySelectorAll('.safety-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('safety-' + name).classList.remove('hidden');
+            document.querySelectorAll('.safety-btn').forEach(b => {
+                if (b.id === 'sbtn-' + name) {
+                    b.classList.add('bg-amber-500', 'text-slate-950');
+                    b.classList.remove('bg-white/10', 'text-slate-200');
+                } else {
+                    b.classList.remove('bg-amber-500', 'text-slate-950');
+                    b.classList.add('bg-white/10', 'text-slate-200');
+                }
+            });
+        }
+
+        /* =========================================
+           3. GLOBAL TIMER
+           ========================================= */
+        let timerSeconds = 600;
+        let timerInterval = null;
+
+        function formatTime(sec) {
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function updateTimerDisplays() {
+            const str = formatTime(timerSeconds);
+            document.getElementById('mini-timer-display').textContent = str;
+            document.getElementById('modal-timer-display').textContent = str;
+            document.getElementById('safety-timer-display').textContent = str;
+        }
+
+        function setTimerPreset(sec) {
+            playSound('click');
+            clearInterval(timerInterval);
+            timerInterval = null;
+            timerSeconds = sec;
+            updateTimerDisplays();
+            document.getElementById('timer-start-btn').textContent = 'Бастау';
+        }
+
+        function toggleTimer() {
+            playSound('click');
+            const btn = document.getElementById('timer-start-btn');
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                btn.textContent = 'Жалғастыру';
+            } else {
+                btn.textContent = 'Тоқтату';
+                timerInterval = setInterval(() => {
+                    if (timerSeconds > 0) {
+                        timerSeconds--;
+                        updateTimerDisplays();
+                    } else {
+                        clearInterval(timerInterval);
+                        timerInterval = null;
+                        btn.textContent = 'Бастау';
+                        playSound('alarm');
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            setTimerPreset(600);
+        }
+
+        function startSafety10Min() {
+            setTimerPreset(600);
+            toggleTimer();
+        }
+
+        function openToolModal(name) {
+            playSound('click');
+            const m = document.getElementById(name + '-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeToolModal(name) {
+            const m = document.getElementById(name + '-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        /* =========================================
+           4. STUDENT RANDOMIZER (1-32)
+           ========================================= */
+        let availableStudents = Array.from({ length: 32 }, (_, i) => i + 1);
+        let isSpinning = false;
+
+        function resetRandomizer() {
+            playSound('click');
+            availableStudents = Array.from({ length: 32 }, (_, i) => i + 1);
+            document.getElementById('remaining-count').textContent = availableStudents.length;
+            document.getElementById('random-result').textContent = '?';
+            document.getElementById('random-subtitle').textContent = 'Тізім жаңартылды!';
+        }
+
+        function pickRandomStudent() {
+            if (isSpinning) return;
+            if (availableStudents.length === 0) {
+                resetRandomizer();
+                return;
+            }
+            isSpinning = true;
+            const resEl = document.getElementById('random-result');
+            const subEl = document.getElementById('random-subtitle');
+            resEl.classList.add('slot-spin');
+            subEl.textContent = 'Таңдалуда...';
+
+            let spins = 0;
+            const spinInterval = setInterval(() => {
+                const rand = availableStudents[Math.floor(Math.random() * availableStudents.length)];
+                resEl.textContent = `№${rand}`;
+                playSound('tick');
+                spins++;
+                if (spins >= 16) {
+                    clearInterval(spinInterval);
+                    const finalIdx = Math.floor(Math.random() * availableStudents.length);
+                    const chosen = availableStudents.splice(finalIdx, 1)[0];
+                    resEl.classList.remove('slot-spin');
+                    resEl.textContent = `№${chosen}`;
+                    subEl.textContent = 'Құттықтаймыз! Ортаға шығыңыз ✨';
+                    document.getElementById('remaining-count').textContent = availableStudents.length;
+                    playSound('success');
+                    isSpinning = false;
+                }
+            }, 65);
+        }
+
+        /* =========================================
+           5. GAME 1: ЖАСЫРЫН СЫЙЛЫҚТАР (12 Boxes)
+           ========================================= */
+        const giftData = [
+            { badge: 'Тілек', icon: '💌', title: 'Досыңа тілек', desc: 'Оң жағыңда отырған сыныптасыңа 2027 жылға 1 жылы тілек айт!' },
+            { badge: 'Сұрақ', icon: '❄️', title: 'Қысқы жұмбақ', desc: 'Қанаты жоқ — ұшады, аяғы жоқ — жетеді. Ол не? (Жауабы: Қар)' },
+            { badge: 'Сыйлық!', icon: '🌟', title: 'Алтын жұлдыз!', desc: 'Сен бүгін сыныптың ең белсенді оқушысысың! Сыныппен бірге қол соғайық!' },
+            { badge: 'Тапсырма', icon: '📖', title: 'Мақал-мәтел', desc: 'Қыс, аяз немесе еңбек туралы 1 қазақша мақал айтып бер.' },
+            { badge: 'Сұрақ', icon: '🎄', title: 'Дәстүр сұрағы', desc: 'Жаңа жылда шыршаны неліктен әшекейлейді? Өз ойыңды айт.' },
+            { badge: 'Сыйлық!', icon: '🎉', title: 'Бонус ұпай!', desc: 'Керемет! Сыныпқа +10 мерекелік ұпай қосылды!' },
+            { badge: 'Тапсырма', icon: '😄', title: 'Күлкі сыйла', desc: 'Қысқы демалыста істейтін ең қызықты 1 жоспарыңды айт.' },
+            { badge: 'Сұрақ', icon: '🧠', title: 'Зерек сұрақ', desc: 'Аяз ата қыста не киеді? Ал сен тоңбау үшін қалай киінесің?' },
+            { badge: 'Тапсырма', icon: '🤝', title: 'Алғыс айт', desc: '2026 жылы өзіңе көмектескен бір адамға рахмет айт.' },
+            { badge: 'Сұрақ', icon: '🛡️', title: 'Қауіпсіздік', desc: 'Мұзға шығарда нені ескеру керек?' },
+            { badge: 'Сыйлық!', icon: '🍬', title: 'Тәтті тілек!', desc: 'Бүкіл сынып болып: «Жаңа жыл құтты болсын!» деп дауыстап айтайық!' },
+            { badge: 'Тапсырма', icon: '🎵', title: 'Ән жолдары', desc: 'Жаңа жыл немесе қыс туралы бір шумақ өлең не ән айтып бер.' },
+        ];
+        const openedGifts = new Set();
+
+        function renderGifts() {
+            const grid = document.getElementById('gifts-grid');
+            grid.innerHTML = '';
+            giftData.forEach((g, idx) => {
+                const isOpen = openedGifts.has(idx);
+                const btn = document.createElement('button');
+                btn.className = `gift-box glass rounded-2xl p-6 flex flex-col items-center justify-center gap-2 border ${isOpen ? 'opened border-white/10' : 'border-cyan-400/30 hover:border-amber-400/60 hover:glow-gold'}`;
+                btn.onclick = () => openGift(idx);
+                btn.innerHTML = `
+                    <div class="text-4xl sm:text-5xl">${isOpen ? g.icon : '🎁'}</div>
+                    <div class="font-display font-bold text-sm ${isOpen ? 'text-slate-400' : 'text-amber-300'}">${isOpen ? g.title : `Сыйлық №${idx + 1}`}</div>
+                `;
+                grid.appendChild(btn);
+            });
+        }
+
+        function openGift(idx) {
+            openedGifts.add(idx);
+            renderGifts();
+            const g = giftData[idx];
+            document.getElementById('gift-modal-badge').textContent = g.badge;
+            document.getElementById('gift-modal-icon').textContent = g.icon;
+            document.getElementById('gift-modal-title').textContent = g.title;
+            document.getElementById('gift-modal-desc').textContent = g.desc;
+            const modal = document.getElementById('gift-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            playSound('success');
+        }
+
+        function closeGiftModal() {
+            const modal = document.getElementById('gift-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function resetGifts() {
+            playSound('click');
+            openedGifts.clear();
+            renderGifts();
+        }
+
+        /* =========================================
+           6. GAME 2: СӨЗ ТАП (Word Scramble)
+           ========================================= */
+        const scrambleWords = [
+            { word: 'АҚШАҚАР', hint: 'Аяз атаның серігі, сүйкімді қыз.' },
+            { word: 'ШЫРША', hint: 'Жаңа жылда жасыл боп үйімізді сәндейтін ағаш.' },
+            { word: 'МЕРЕКЕ', hint: 'Қуаныш, той, демалыс күні.' },
+            { word: 'ТІЛЕК', hint: 'Бір-бірімізге айтатын жақсы сөз.' },
+            { word: 'ТАРТУ', hint: 'Бүгінгі сабағымыздың тақырыбында бар сөз, сыйлық.' },
+            { word: 'БОРАН', hint: 'Қыста қарды ұшырып соғатын қатты жел.' },
+            { word: 'ҚАУІПСІЗДІК', hint: 'Адам өмірі мен денсаулығын қорғау ережесі.' },
+            { word: 'ҚАЙЫРЫМДЫЛЫҚ', hint: 'Басқаларға шын жүректен көмектесу, жақсылық жасау.' }
+        ];
+        let scrambleIdx = 0;
+        let scrambleScore = 0;
+        let revealedCount = 0;
+
+        function shuffleStr(str) {
+            const arr = str.split('');
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr.join('');
+        }
+
+        function renderScramble() {
+            const item = scrambleWords[scrambleIdx];
+            revealedCount = 0;
+            document.getElementById('scramble-progress').textContent = `Сөз ${scrambleIdx + 1} / ${scrambleWords.length}`;
+            document.getElementById('scramble-hint').textContent = `Кеңес: ${item.hint}`;
+            document.getElementById('scramble-input').value = '';
+            document.getElementById('scramble-feedback').textContent = '';
+
+            let scrambled = shuffleStr(item.word);
+            if (scrambled === item.word) scrambled = shuffleStr(item.word);
+
+            const container = document.getElementById('scramble-letters');
+            container.innerHTML = '';
+            scrambled.split('').forEach(ch => {
+                const tile = document.createElement('div');
+                tile.className = 'w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-cyan-500/25 to-blue-600/25 border border-cyan-400/40 flex items-center justify-center font-display font-black text-xl text-white shadow';
+                tile.textContent = ch;
+                container.appendChild(tile);
+            });
+        }
+
+        function checkScramble() {
+            const val = document.getElementById('scramble-input').value.trim().toUpperCase();
+            const item = scrambleWords[scrambleIdx];
+            const fb = document.getElementById('scramble-feedback');
+            if (val === item.word) {
+                scrambleScore += 10;
+                document.getElementById('scramble-score').textContent = scrambleScore;
+                fb.innerHTML = '<span class="text-emerald-300">✅ Дұрыс таптың! +10 ұпай!</span>';
+                playSound('success');
+            } else {
+                fb.innerHTML = '<span class="text-rose-300">❌ Қайта ойланып көр!</span>';
+                playSound('wrong');
+            }
+        }
+
+        function revealScrambleLetter() {
+            playSound('click');
+            const item = scrambleWords[scrambleIdx];
+            if (revealedCount < item.word.length) {
+                revealedCount++;
+                document.getElementById('scramble-input').value = item.word.slice(0, revealedCount);
+            }
+        }
+
+        function nextScramble() {
+            playSound('click');
+            scrambleIdx = (scrambleIdx + 1) % scrambleWords.length;
+            renderScramble();
+        }
+
+        /* =========================================
+           7. GAME 3: ЖАҢА ЖЫЛДЫҚ ТІЛЕК АҒАШЫ
+           ========================================= */
+        const ornamentPositions = [
+            { x: 200, y: 95 }, { x: 165, y: 125 }, { x: 235, y: 125 },
+            { x: 150, y: 185 }, { x: 200, y: 175 }, { x: 250, y: 185 },
+            { x: 125, y: 225 }, { x: 275, y: 225 }, { x: 170, y: 270 },
+            { x: 230, y: 270 }, { x: 120, y: 315 }, { x: 200, y: 315 },
+            { x: 280, y: 315 }, { x: 150, y: 350 }, { x: 250, y: 350 },
+        ];
+        const ornamentColors = ['#f43f5e', '#fbbf24', '#38bdf8', '#a855f7', '#34d399', '#fb923c'];
+        let wishes = JSON.parse(localStorage.getItem('newyear_5a_wishes') || '[]');
+
+        function renderWishes() {
+            const list = document.getElementById('wish-list');
+            const group = document.getElementById('tree-ornaments');
+            document.getElementById('wish-count').textContent = wishes.length;
+            list.innerHTML = '';
+            group.innerHTML = '';
+
+            wishes.forEach((w, i) => {
+                // List card
+                const div = document.createElement('div');
+                div.className = 'p-2.5 rounded-xl bg-white/5 border border-white/10 text-xs';
+                div.innerHTML = `<strong class="text-cyan-300">${w.name}:</strong> <span class="text-slate-200">${w.text}</span>`;
+                list.prepend(div);
+
+                // SVG Ornament
+                const pos = ornamentPositions[i % ornamentPositions.length];
+                const color = ornamentColors[i % ornamentColors.length];
+                const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                c.setAttribute('cx', pos.x);
+                c.setAttribute('cy', pos.y);
+                c.setAttribute('r', '10');
+                c.setAttribute('fill', color);
+                c.setAttribute('stroke', '#ffffff');
+                c.setAttribute('stroke-width', '2');
+                c.classList.add('ornament', 'cursor-pointer');
+                c.onclick = () => {
+                    document.getElementById('gift-modal-badge').textContent = 'Тілек ағашы';
+                    document.getElementById('gift-modal-icon').textContent = '🎄';
+                    document.getElementById('gift-modal-title').textContent = w.name;
+                    document.getElementById('gift-modal-desc').textContent = w.text;
+                    const modal = document.getElementById('gift-modal');
+                    modal.classList.remove('hidden'); modal.classList.add('flex');
+                    playSound('click');
+                };
+                group.appendChild(c);
+            });
+        }
+
+        function addWish() {
+            const name = document.getElementById('wish-name').value.trim();
+            const text = document.getElementById('wish-text').value.trim();
+            if (!name || !text) return;
+            wishes.push({ name, text });
+            localStorage.setItem('newyear_5a_wishes', JSON.stringify(wishes));
+            document.getElementById('wish-name').value = '';
+            document.getElementById('wish-text').value = '';
+            playSound('success');
+            renderWishes();
+        }
+
+        function clearWishes() {
+            wishes = [];
+            localStorage.removeItem('newyear_5a_wishes');
+            renderWishes();
+        }
+
+        /* =========================================
+           8. GAME 4: ҚАУІПСІЗ БЕ, ҚАУІПТІ МЕ?
+           ========================================= */
+        const sortQuestions = [
+            { icon: '📚', text: 'Демалыс кезінде 5 кітап оқып бітіру челленджі.', safe: true, why: 'Бұл — пайдалы челлендж! Білімің мен сөздік қорыңды дамытады.' },
+            { icon: '🏢', text: 'Биік ғимараттың шатырына шығып селфи жасау.', safe: false, why: 'Өте қауіпті! Құлап кету немесе ауыр жарақат алу қаупі бар.' },
+            { icon: '🌶️', text: 'Лайк жинау үшін өте ащы бұрышты көп жеп видеоға түсу.', safe: false, why: 'Қауіпті! Асқазан мен тыныс алу жолдарына зиян келтіруі мүмкін.' },
+            { icon: '🤝', text: 'Бір апта бойы күн сайын 1 жақсы іс жасау челленджі.', safe: true, why: 'Қауіпсіз әрі тамаша бастама! Айналаңа мейірім сыйлайсың.' },
+            { icon: '🧪', text: 'Үйдегілерге айтпай белгісіз сұйықтықтармен тәжірибе жасау.', safe: false, why: 'Қауіпті! Улану, күйік алу немесе өрт шығуы мүмкін.' },
+            { icon: '🏃', text: 'Түнгі уақытта көлік жүретін жол жиегінде жүгіріп видео түсіру.', safe: false, why: 'Өте қауіпті! Жүргізуші сені байқамай қалуы мүмкін.' },
+            { icon: '🎨', text: 'Қалдық заттардан жаңа жылдық ойыншық жасау челленджі.', safe: true, why: 'Қауіпсіз! Шығармашылығыңды дамытып, табиғатқа пайда әкеледі.' },
+            { icon: '🥶', text: 'Қатты аязда жұқа киініп, далада ұзақ видео түсіру.', safe: false, why: 'Қауіпті! Үсік шалуы немесе қатты ауырып қалуың мүмкін.' },
+        ];
+        let sortIdx = 0;
+        let sortScore = 0;
+
+        function renderSort() {
+            const q = sortQuestions[sortIdx];
+            document.getElementById('sort-progress').textContent = `Жағдаят ${sortIdx + 1} / ${sortQuestions.length}`;
+            document.getElementById('sort-icon').textContent = q.icon;
+            document.getElementById('sort-text').textContent = q.text;
+            document.getElementById('sort-feedback').classList.add('hidden');
+            document.getElementById('sort-next-btn').classList.add('hidden');
+            document.getElementById('sort-buttons').classList.remove('pointer-events-none', 'opacity-60');
+        }
+
+        function answerSort(userSaysSafe) {
+            const q = sortQuestions[sortIdx];
+            const fb = document.getElementById('sort-feedback');
+            const correct = (userSaysSafe === q.safe);
+            document.getElementById('sort-buttons').classList.add('pointer-events-none', 'opacity-60');
+
+            if (correct) {
+                sortScore += 10;
+                document.getElementById('sort-score').textContent = sortScore;
+                fb.className = 'rounded-2xl p-4 text-left text-sm bg-emerald-500/20 border border-emerald-400/40 text-emerald-200';
+                fb.innerHTML = `<strong>✅ Дұрыс!</strong> ${q.why}`;
+                playSound('success');
+            } else {
+                fb.className = 'rounded-2xl p-4 text-left text-sm bg-rose-500/20 border border-rose-400/40 text-rose-200';
+                fb.innerHTML = `<strong>❌ Қате!</strong> ${q.why}`;
+                playSound('wrong');
+            }
+            fb.classList.remove('hidden');
+            document.getElementById('sort-next-btn').classList.remove('hidden');
+        }
+
+        function nextSort() {
+            playSound('click');
+            sortIdx = (sortIdx + 1) % sortQuestions.length;
+            renderSort();
+        }
+
+        /* =========================================
+           9. GAME 5: ҚАУІПСІЗДІК ҚАЛҚАНЫ
+           ========================================= */
+        const shieldData = [
+            {
+                title: '1-жағдаят: Мұз үстіндегі сынақ',
+                desc: 'Досың: «Көлдің ортасына дейін жүгіріп барып, видео түсірейік, қорқып тұрсың ба?» — деді.',
+                options: [
+                    { text: 'А) «Әлсіз» деген сөзден намыстанып, келісемін.', ok: false, fb: 'Қате! Өз өміріңе қауіп төндіру батылдық емес.' },
+                    { text: 'Б) «ЖОҚ, мұз жұқа болуы мүмкін, одан да шана тебеміз!» деп бас тартамын.', ok: true, fb: 'Керемет! Нағыз батылдық — қауіптен бас тартып, дұрыс жолды таңдау!' },
+                    { text: 'В) Өзім бармаймын, бірақ оны видеоға түсіріп тұрамын.', ok: false, fb: 'Досың қауіпке ұшыраса, ересектерге хабарлау керек.' }
+                ]
+            },
+            {
+                title: '2-жағдаят: Интернеттегі белгісіз челлендж',
+                desc: 'Әлеуметтік желіден саған бейтаныс адам: «24 сағат ешкімге айтпай үйден кет» деген тапсырма жіберді.',
+                options: [
+                    { text: 'А) Қызық көріп, орындап көремін.', ok: false, fb: 'Бұл өте қауіпті! Бейтаныс адамдардың тапсырмасын орындауға болмайды.' },
+                    { text: 'Б) Оған жауап жазып, сөйлесемін.', ok: false, fb: 'Бейтаныс адаммен хат алмасу қауіпті.' },
+                    { text: 'В) Бұғаттаймын да, бірден ата-анама немесе мұғалімге көрсетемін.', ok: true, fb: 'Өте дұрыс! «Тоқта! Ойлан! Ересектерге айт!» ережесін сақтадың.' }
+                ]
+            },
+            {
+                title: '3-жағдаят: Петарда мен отшашу',
+                desc: 'Үлкен балалар саған: «Мына петарданы өзің жағып, қолыңда ұстап тұр» деді.',
+                options: [
+                    { text: 'А) Келісіп, жағып көремін.', ok: false, fb: 'Қауіпті! Пиротехника қолды күйдіріп, ауыр жарақат салады.' },
+                    { text: 'Б) Бас тартып, ол жерден алыстаймын және ересектерге айтамын.', ok: true, fb: 'Жарайсың! Өз қауіпсіздігіңді қорғай білдің.' },
+                    { text: 'В) Ұстамаймын, бірақ жанында жақын тұрамын.', ok: false, fb: 'Жарылыс кезінде жақын тұру да өте қауіпті.' }
+                ]
+            }
+        ];
+        let shieldIdx = 0;
+
+        function renderShield() {
+            const s = shieldData[shieldIdx];
+            document.getElementById('shield-progress').textContent = `Ситуация ${shieldIdx + 1} / ${shieldData.length}`;
+            document.getElementById('shield-title').textContent = s.title;
+            document.getElementById('shield-desc').textContent = s.desc;
+            const fb = document.getElementById('shield-feedback');
+            fb.classList.add('hidden');
+
+            const box = document.getElementById('shield-options');
+            box.innerHTML = '';
+            s.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-4 rounded-2xl bg-white/5 hover:bg-white/15 border border-white/15 text-slate-100 text-sm sm:text-base font-medium transition';
+                btn.textContent = opt.text;
+                btn.onclick = () => {
+                    fb.textContent = opt.fb;
+                    fb.className = opt.ok
+                        ? 'p-4 rounded-2xl text-sm font-bold bg-emerald-500/20 border border-emerald-400/40 text-emerald-200'
+                        : 'p-4 rounded-2xl text-sm font-bold bg-rose-500/20 border border-rose-400/40 text-rose-200';
+                    fb.classList.remove('hidden');
+                    playSound(opt.ok ? 'success' : 'wrong');
+                };
+                box.appendChild(btn);
+            });
+        }
+
+        function nextShield() {
+            playSound('click');
+            shieldIdx = (shieldIdx + 1) % shieldData.length;
+            renderShield();
+        }
+
+        /* =========================================
+           10. REFLECTION POLL
+           ========================================= */
+        const poll = { great: 0, good: 0, think: 0 };
+
+        function votePoll(type) {
+            playSound('click');
+            poll[type]++;
+            updatePollUI();
+        }
+
+        function resetPoll() {
+            playSound('click');
+            poll.great = 0; poll.good = 0; poll.think = 0;
+            updatePollUI();
+        }
+
+        function updatePollUI() {
+            const total = poll.great + poll.good + poll.think;
+            document.getElementById('poll-total').textContent = total;
+            ['great', 'good', 'think'].forEach(k => {
+                document.getElementById('count-' + k).textContent = poll[k];
+                const pct = total === 0 ? 0 : Math.round((poll[k] / total) * 100);
+                document.getElementById('bar-' + k).style.width = pct + '%';
+                document.getElementById('pct-' + k).textContent = pct + '%';
+            });
+        }
+
+        /* =========================================
+           11. SNOWFLAKES & FIREWORKS CANVASES
+           ========================================= */
+        const snowCanvas = document.getElementById('snow-canvas');
+        const snowCtx = snowCanvas.getContext('2d');
+        let flakes = [];
+
+        function resizeCanvases() {
+            snowCanvas.width = window.innerWidth;
+            snowCanvas.height = window.innerHeight;
+            confCanvas.width = window.innerWidth;
+            confCanvas.height = window.innerHeight;
+        }
+
+        function initSnow() {
+            flakes = Array.from({ length: 65 }, () => ({
+                x: Math.random() * snowCanvas.width,
+                y: Math.random() * snowCanvas.height,
+                r: Math.random() * 2.5 + 1,
+                d: Math.random() * 1.2 + 0.4,
+                vx: (Math.random() - 0.5) * 0.5
+            }));
+        }
+
+        function drawSnow() {
+            snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+            snowCtx.fillStyle = 'rgba(224, 242, 254, 0.7)';
+            snowCtx.beginPath();
+            flakes.forEach(f => {
+                snowCtx.moveTo(f.x, f.y);
+                snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                f.y += f.d;
+                f.x += f.vx;
+                if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+                if (f.x > snowCanvas.width) f.x = 0;
+                if (f.x < 0) f.x = snowCanvas.width;
+            });
+            snowCtx.fill();
+            requestAnimationFrame(drawSnow);
+        }
+
+        const confCanvas = document.getElementById('confetti-canvas');
+        const confCtx = confCanvas.getContext('2d');
+        let particles = [];
+
+        function launchFireworks() {
+            playSound('fanfare');
+            const colors = ['#38bdf8', '#fbbf24', '#34d399', '#f43f5e', '#c084fc', '#ffffff'];
+            for (let b = 0; b < 4; b++) {
+                const cx = Math.random() * confCanvas.width * 0.8 + confCanvas.width * 0.1;
+                const cy = Math.random() * confCanvas.height * 0.5 + 60;
+                for (let i = 0; i < 45; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 5 + 2;
+                    particles.push({
+                        x: cx, y: cy,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        life: 1
+                    });
+                }
+            }
+        }
+
+        function drawConfetti() {
+            confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+            particles = particles.filter(p => p.life > 0.02);
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.08;
+                p.life -= 0.014;
+                confCtx.globalAlpha = p.life;
+                confCtx.fillStyle = p.color;
+                confCtx.beginPath();
+                confCtx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+                confCtx.fill();
+            });
+            confCtx.globalAlpha = 1;
+            requestAnimationFrame(drawConfetti);
+        }
+
+        /* =========================================
+           INITIALIZE ON LOAD
+           ========================================= */
+        window.addEventListener('resize', resizeCanvases);
+        window.onload = function () {
+            resizeCanvases();
+            initSnow();
+            drawSnow();
+            drawConfetti();
+            switchTab('home');
+            switchSubGame('gifts');
+            switchSafetySub('theory');
+            renderGifts();
+            renderScramble();
+            renderWishes();
+            renderSort();
+            renderShield();
+            updateTimerDisplays();
+        };
+    </script>
+</body>
+</html>
